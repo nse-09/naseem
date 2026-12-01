@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نسيم | المنيو</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --velvet-purple: #2e1046;
+      --velvet-dark: #1a0629;
+      --mauve: #9d6bb5;
+      --mauve-soft: #cbb0dc;
+      --orange-accent: #f49756;
+      --orange-soft: #ffd9bc;
+      --cream-bg: #faf6fc;
+      --card-bg: #ffffff;
+      --text-main: #241233;
+      --text-muted: #68557a;
+      --border-soft: #eadcf2;
+      --shadow-soft: 0 10px 26px rgba(46, 16, 70, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Tajawal", sans-serif;
+      background-color: var(--cream-bg);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .font-ruqaa {
+      font-family: "Aref Ruqaa", serif;
+    }
+
+    header {
+      background: radial-gradient(circle at top right, #4b1d70 0%, var(--velvet-purple) 52%, var(--velvet-dark) 100%);
+      color: #ffffff;
+      padding: 2.2rem 1.25rem 3.4rem;
+      text-align: center;
+    }
+
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .brand-title {
+      font-family: "Aref Ruqaa", serif;
+      font-size: 2.05rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 0.45rem;
+    }
+
+    .brand-title span {
+      color: var(--orange-accent);
+    }
+
+    .about-brief {
+      color: #eadcf5;
+      font-size: 0.98rem;
+      max-width: 560px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .quick-nav {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
+    }
+
+    .quick-nav a {
+      text-decoration: none;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 217, 188, 0.28);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .quick-nav a:hover {
+      background: var(--orange-accent);
+      color: var(--velvet-dark);
+    }
+
+    main {
+      max-width: 860px;
+      margin: -1.8rem auto 3rem;
+      padding: 0 1.2rem;
+    }
+
+    .menu-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 1.5rem 1.35rem;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 1.75rem;
+    }
+
+    .section-heading {
+      font-family: "Aref Ruqaa", serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--velvet-purple);
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1.5px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .section-heading span {
+      color: var(--orange-accent);
+    }
+
+    .section-badge {
+      font-family: "Tajawal", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #f6eefb;
+      color: var(--velvet-purple);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .menu-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .menu-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 15px;
+      background: #fcf9fe;
+      border: 1px solid #f0e5f7;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .menu-row:hover {
+      border-color: var(--mauve-soft);
+      transform: translateY(-1px);
+    }
+
+    .item-main {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .item-num {
+      font-weight: 800;
+      color: var(--orange-accent);
+      font-size: 0.95rem;
+      min-width: 1.4rem;
+    }
+
+    .item-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .item-weight {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--velvet-purple);
+      background: #f3e8fa;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .item-price {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--velvet-purple);
+      white-space: nowrap;
+    }
+
+    .cake-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .cake-card {
+      background: #fcf9fe;
+      border: 1px solid #f0e5f7;
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.55rem;
+    }
+
+    .cake-title {
+      font-weight: 800;
+      font-size: 1.03rem;
+      color: var(--text-main);
+    }
+
+    .cake-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .cake-price {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--velvet-purple);
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2.2rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    footer .font-ruqaa {
+      font-size: 1.25rem;
+      color: var(--velvet-purple);
+      margin-bottom: 0.2rem;
+    }
+
+    @media (max-width: 600px) {
+      .menu-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+      }
+
+      .item-price {
+        align-self: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1 class="brand-title"><span>نسيم</span> — المنيو</h1>
+      <p class="about-brief">
+        ركن هادئ يجمع بين توليفات الشاي المتنوعة في علب زجاجية وكيكة البرتقال بنكهة دافئة للجلسات اليومية والمشاركات.
+      </p>
+      <nav class="quick-nav" aria-label="أقسام المنيو">
+        <a href="#tea">انواع الشاي (10)</a>
+        <a href="#orange-cake">كيكة البرتقال</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="tea" class="menu-section">
+      <div class="section-heading">
+        <h2>انواع <span>الشاي</span></h2>
+        <span class="section-badge">علب زجاجية</span>
+      </div>
+
+      <div class="menu-list">
+        <div class="menu-row">
+          <div class="item-main">
+            <span class="item-num">1/</span>
+            <span class="item-name">علبة زجاجية شاي اسود مبخر</span>
+            <span class="item-weight">200g</span>
+          </div>
+          <div class="item-price">50⃁</div>
+        </div>
+
+        <div class="menu-row">
+          <div class="item-main">
+            <span class="item-num">2/</span>
+            <span class="item-name">علبة زجاجية شاي اخضر بالعنب</span>
+            <span class="item-weight">200g</span>
+          </div>
+          <div class="item-price">70⃁</div>
+        </div>
+
+        <div class="menu-row">
+          <div class="item-main">
+            <span class="item-num">3/</span>
+            <span class="item-name">علبة زجاجية شاي اسود</span>
+            <span class="item-weight">200g</span>
+          </div>
+          <div class="item-price">50⃁</div>
+        </div>
+
+        <div class="menu-row">
+          <div class="item-main">
+            <span class="item-num">4/</span>
+            <span class="item-name">علبة زجاجية شاي الأعشاب</span>
+            <span class="item-weight">200g</span>
+          </div>
+          <div class="item-price">70⃁</div>
+        </div>
+
+        <div class="menu-row">
+          <div class="item-main">
+            <span class="item-num">5/</span>
+            <span class="item-name">علبة زجاجة شاي اسود بالفستق</span>
+            <span class="item-weight">150g</span>
+          </div>
+          <div class="item-price">40⃁</div>
+        </div>
+
+        <div class="menu-row">
+          <div class="item-main">
+            <span class="item-num">6/</span>
+            <span class="item-name">علبة شاي ذهبي بالتفاح و التوت</span>
+            <span class="item-weight">150g</span>
+          </div>
+          <div class="item-price">40⃁</div>
+        </div>
+
+        <div class="menu-row">
+          <div class="item-main">
+            <span class="item-num">7/</span>
+            <span class="item-name">علبة زجاجية شاي لايام الدورة بالأعشاب السعودية</span>
+            <span class="item-weight">200g</span>
+          </div>
+          <div class="item-price">30⃁</div>
+        </div>
+
+        <div class="menu-row">
+          <div class="item-main">
+            <span class="item-num">8/</span>
+            <span class="item-name">علبة زجاجية شاي الحبق بالياسمين و الشاي الأسود</span>
+            <span class="item-weight">200g</span>
+          </div>
+          <div class="item-price">30⃁</div>
+        </div>
+
+        <div class="menu-row">
+          <div class="item-main">
+            <span class="item-num">9/</span>
+            <span class="item-name">علبة زجاجية شاي أسود بقشور البرتقال</span>
+            <span class="item-weight">200g</span>
+          </div>
+          <div class="item-price">30⃁</div>
+        </div>
+
+        <div class="menu-row">
+          <div class="item-main">
+            <span class="item-num">10/</span>
+            <span class="item-name">علبة زجاجية شاي اسود فاخر</span>
+            <span class="item-weight">250g</span>
+          </div>
+          <div class="item-price">40⃁</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="orange-cake" class="menu-section">
+      <div class="section-heading">
+        <h2>كيكة <span>البرتقال</span></h2>
+        <span class="section-badge">مخبوزات</span>
+      </div>
+
+      <div class="cake-grid">
+        <div class="cake-card">
+          <div>
+            <div class="cake-title">قطعة كيكة البرتقال</div>
+            <p class="cake-desc">قطعة منفردة مثالية مع كوب الشاي.</p>
+          </div>
+          <div class="cake-price">15⃁</div>
+        </div>
+
+        <div class="cake-card">
+          <div>
+            <div class="cake-title">قالب كيكة البرتقال</div>
+            <p class="cake-desc">حجم 6 إنش تكفي من 4 الى 8 أشخاص.</p>
+          </div>
+          <div class="cake-price">حسب الطلب</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="font-ruqaa">نسيم</div>
+    <div>منيو الشاي وكيكة البرتقال</div>
+  </footer>
+</body>
+</html>
