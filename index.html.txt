@@ -1,0 +1,606 @@
+index.html
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نسيم | شاي مختص وكيكة برتقال</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --velvet-purple: #2e1046;
+      --velvet-dark: #1b072b;
+      --mauve: #9d6bb5;
+      --mauve-soft: #c9a3dc;
+      --orange-accent: #f49756;
+      --orange-soft: #ffd9bc;
+      --cream-bg: #faf6fc;
+      --card-bg: #ffffff;
+      --text-main: #241233;
+      --text-muted: #68557a;
+      --border-soft: #eadcf2;
+      --shadow-soft: 0 12px 30px rgba(46, 16, 70, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--cream-bg);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    .ruqaa-small {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 0.96rem;
+      line-height: 1.85;
+      font-weight: 400;
+    }
+
+    .ruqaa-badge {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(36, 11, 56, 0.94);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .brand-name {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--orange-soft);
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--mauve-soft);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #f5ecfa;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--orange-accent);
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at top right, rgba(244, 151, 86, 0.22), transparent 42%),
+        radial-gradient(circle at bottom left, rgba(157, 107, 181, 0.35), transparent 50%),
+        linear-gradient(135deg, var(--velvet-dark), var(--velvet-purple));
+      color: #fff;
+      padding: 72px 20px 80px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: rgba(244, 151, 86, 0.18);
+      border: 1px solid rgba(244, 151, 86, 0.45);
+      color: var(--orange-soft);
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.2vw, 3rem);
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: #eadcf5;
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--mauve), #7b4896);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease, background 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, var(--orange-accent), #df7c39);
+      color: #1e0b2e;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 56px 20px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-header h2 {
+      font-size: 1.85rem;
+      color: var(--velvet-purple);
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      background: #fff;
+      color: var(--velvet-purple);
+      border: 1px solid var(--border-soft);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--velvet-purple);
+      color: #fff;
+      border-color: var(--velvet-purple);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--orange-accent);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tea-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--mauve);
+      background: #f5ebf9;
+      padding: 2px 9px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      background: #fff1e5;
+      color: #a84d12;
+      border: 1px solid #ffd1ab;
+      padding: 3px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      color: var(--velvet-purple);
+      margin-top: 6px;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    .price {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--velvet-purple);
+    }
+
+    .weight-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #9e470e;
+      background: #fff5ec;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .signature-box {
+      background: linear-gradient(120deg, #381354, #57217d);
+      color: #fff;
+      border-radius: 24px;
+      padding: 36px 28px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .signature-box h2 {
+      font-size: 1.75rem;
+      color: var(--orange-soft);
+      margin-bottom: 10px;
+    }
+
+    .signature-box p {
+      color: #f3e8fa;
+      margin-bottom: 14px;
+    }
+
+    .signature-highlights {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .signature-highlights li {
+      list-style: none;
+      padding: 6px 0;
+      color: #ffe9d6;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      background: var(--velvet-dark);
+      color: #dfd0eb;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.9rem;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 780px) {
+      .signature-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <span class="brand-name">نسيم</span>
+        <span class="brand-sub">شاي مختص وكيكة برتقال</span>
+      </a>
+      <nav>
+        <a href="#tea-menu">أنواع الشاي (10)</a>
+        <a href="#orange-cake">كيكة البرتقال</a>
+        <a href="#care-tools">العلب والأدوات</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-pill ruqaa-badge">مختارات نسيم من أوراق الشاي</div>
+      <h1>نسيم.. حيث يلتقي صفاء الشاي بدفء البرتقال</h1>
+      <p>
+        تجربة مختصة تجمع لك 10 أنواع منتقاة من أجود أوراق الشاي في علب زجاجية أنيقة، تُقدّم مع قطعتنا الفريدة من كيكة البرتقال الطازجة.
+      </p>
+      <a href="#tea-menu" class="btn-primary">استكشف المنيو</a>
+    </div>
+  </section>
+
+  <section id="tea-menu" class="container">
+    <div class="section-header">
+      <h2>تشكيلة الشاي في نسيم</h2>
+      <p>10 أنواع مختارة بعناية بالأوزان والأسعار المحددة</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">الكل (10)</button>
+      <button class="filter-btn" data-filter="black">شاي أسود</button>
+      <button class="filter-btn" data-filter="herbal">أعشاب ونكهات</button>
+      <button class="filter-btn" data-filter="green-gold">أخضر وذهبي</button>
+    </div>
+
+    <div class="grid" id="teaGrid"></div>
+  </section>
+
+  <section id="orange-cake" class="container" style="padding-top: 10px;">
+    <div class="signature-box">
+      <div>
+        <span class="badge ruqaa-badge" style="margin-bottom: 10px; display: inline-block;">التوقيع الخاص لنسيم</span>
+        <h2>كيكة البرتقال الطازجة</h2>
+        <p>
+          قوام إسفنجي طري بنكهة قشر البرتقال الطبيعي ولمسة حمضية متوازنة تكمل دفء الشاي الأسود والأعشاب في كل جلسة.
+        </p>
+        <a href="#tea-menu" class="btn-primary">اختر الشاي المناسب لها</a>
+      </div>
+      <div class="signature-highlights">
+        <ul>
+          <li>🍊 نكهة برتقال طبيعية طازجة يومياً</li>
+          <li>🫖 مثالية مع الشاي الأسود والفاخر وقشور البرتقال</li>
+          <li>💜 تنسيق لوني مستوحى من البنفسجي المخملي والبرتقالي الدافئ</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="care-tools" class="container">
+    <div class="section-header">
+      <h2>العلب الزجاجية وأدوات التقديم</h2>
+      <p>حفظ مثالي للنكهة والرائحة استعداداً لتوسع المتجر مستقبلاً</p>
+    </div>
+    <div class="grid" id="accessoriesGrid"></div>
+  </section>
+
+  <footer>
+    <p class="ruqaa-small">نسيم — شاي مختص وكيكة برتقال</p>
+  </footer>
+
+  <script>
+    const teaItems = [
+      {
+        num: "1",
+        name: "علبة زجاجية شاي اسود مبخر وزنه 200g سعره 50 ر.س",
+        category: "black",
+        tag: "مبخر",
+        desc: "شاي أسود بنفحات دخانية متزنة وحضور دافئ.",
+        price: "50 ر.س",
+        weight: "200g"
+      },
+      {
+        num: "2",
+        name: "علبة زجاجية شاي اخضر بالعنب وزنه 200g سعره 70 ر.س",
+        category: "green-gold",
+        tag: "أخضر بالعنب",
+        desc: "انتعاش الشاي الأخضر مع لمسة عنب فاكهية ناعمة.",
+        price: "70 ر.س",
+        weight: "200g"
+      },
+      {
+        num: "3",
+        name: "علبة زجاجية شاي اسود وزنه 200g سعره 50 ر.س",
+        category: "black",
+        tag: "كلاسيك",
+        desc: "شاي أسود صافي بنكهة أصيلة وقوام غني.",
+        price: "50 ر.س",
+        weight: "200g"
+      },
+      {
+        num: "4",
+        name: "علبة زجاجية شاي الأعشاب وزنه 200g سعره 70 ر.س",
+        category: "herbal",
+        tag: "أعشاب",
+        desc: "مزيج عشبي عطري مريح ومناسب لأوقات الاسترخاء.",
+        price: "70 ر.س",
+        weight: "200g"
+      },
+      {
+        num: "5",
+        name: "علبة زجاجية شاي اسود بالفستق وزنه 150g سعره 40 ر.س",
+        category: "black",
+        tag: "بالفستق",
+        desc: "تناغم مميز بين عمق الشاي الأسود ولمسة الفستق.",
+        price: "40 ر.س",
+        weight: "150g"
+      },
+      {
+        num: "6",
+        name: "علبة شاي ذهبي بالتفاح و التوت وزنه 150g سعره 40 ر.س",
+        category: "green-gold",
+        tag: "ذهبي فاكهي",
+        desc: "شاي ذهبي يجمع بين حلاوة التفاح ونكهة التوت.",
+        price: "40 ر.س",
+        weight: "150g"
+      },
+      {
+        num: "7",
+        name: "علبة زجاجية شاي لايام الدورة بالأعشاب السعودية وزنه 200g سعره 30 ر.س",
+        category: "herbal",
+        tag: "أعشاب سعودية",
+        desc: "خلطة أعشاب سعودية مختارة بعناية للراحة والدفء.",
+        price: "30 ر.س",
+        weight: "200g"
+      },
+      {
+        num: "8",
+        name: "علبة زجاجية شاي الحبق بالياسمين و الشاي الأسود وزنه 200g سعره 30 ر.س",
+        category: "herbal",
+        tag: "حبق وياسمين",
+        desc: "عبير الحبق والياسمين مع قاعدة الشاي الأسود.",
+        price: "30 ر.س",
+        weight: "200g"
+      },
+      {
+        num: "9",
+        name: "علبة زجاجية شاي أسود بقشور البرتقال وزنه 200g سعره 30 ر.س",
+        category: "black",
+        tag: "قشور البرتقال",
+        desc: "شاي أسود بلمسة حمضية عطرية من قشور البرتقال.",
+        price: "30 ر.س",
+        weight: "200g"
+      },
+      {
+        num: "10",
+        name: "علبة زجاجية شاي اسود فاخر 250g سعره 40 ر.س",
+        category: "black",
+        tag: "فاخر 250g",
+        desc: "حجم أكبر بوزن 250g ونكهة فاخرة متكاملة.",
+        price: "40 ر.س",
+        weight: "250g"
+      }
+    ];
+
+    const accessoryItems = [
+      {
+        title: "بوكسات شاي نسيم",
+        desc: "علب وهدايا منسقة تضم تشكيلة من أنواع الشاي المفضلة.",
+        tag: "إهداء",
+        price: "حسب التنسيق",
+        weight: "بوكسات"
+      },
+      {
+        title: "أدوات التحضير والتصفية",
+        desc: "أدوات عملية تساعدك على ضبط وقت النقع واستخلاص النكهة بدقة.",
+        tag: "أدوات",
+        price: "قريباً في المتجر",
+        weight: "تحضير"
+      }
+    ];
+
+    const teaGrid = document.getElementById("teaGrid");
+    const accessoriesGrid = document.getElementById("accessoriesGrid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    function renderTeas(filter = "all") {
+      const filtered = filter === "all"
+        ? teaItems
+        : teaItems.filter(item => item.category === filter);
+
+      teaGrid.innerHTML = filtered.map(item => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="tea-num">#${item.num}</span>
+              <span class="badge ruqaa-badge">${item.tag}</span>
+            </div>
+            <h3 class="card-title ruqaa-small">${item.name}</h3>
+            <p class="card-desc">${item.desc}</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">${item.price}</span>
+            <span class="weight-tag">${item.weight}</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderAccessories() {
+      accessoriesGrid.innerHTML = accessoryItems.map(item => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="tea-num">نسيم</span>
+              <span class="badge ruqaa-badge">${item.tag}</span>
+            </div>
+            <h3 class="card-title ruqaa-small">${item.title}</h3>
+            <p class="card-desc">${item.desc}</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">${item.price}</span>
+            <span class="weight-tag">${item.weight}</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderTeas(btn.dataset.filter);
+      });
+    });
+
+    renderTeas();
+    renderAccessories();
+  </script>
+</body>
+</html>
